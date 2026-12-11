@@ -1,13 +1,11 @@
 
-run:
-	go run cmd/iexplain/main.go
+run: build
+	./build/iexplain
 
 
-build:
+build: clean
 	mkdir build
 	go build -o build/iexplain cmd/iexplain/main.go
-
-clean-build: clean build
 
 clean:
 	rm -rf build
