@@ -34,7 +34,7 @@ func (state uiState) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			}
 		case "down", "j":
 			// FIXME Use tree node size
-			if state.cursor < state.tree.Size() {
+			if state.cursor < state.tree.Size() - 1 {
 				state.cursor++
 			}
 		}
