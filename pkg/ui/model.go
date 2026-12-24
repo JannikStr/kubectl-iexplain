@@ -1,31 +1,35 @@
 package ui
 
-type UITree struct {
+type uiTree struct {
 	Resource string
 	Group    string
 	Version  string
-	UINode
+	uiNode
 }
 
-type UINode struct {
+type uiNode struct {
 	Description string
 	SchemaType  string
 	SchemaURL   string
-	Properties  map[string]UINode
+	Properties  map[string]uiNode
 }
 
-func CreateExampleUITree() *UITree {
-	var result UITree
+func (tree *uiTree) Size() int {
+	return 2
+}
 
-	props := make(map[string]UINode)
-	props["kind"] = UINode{Description: "Kind of the resource"}
-	props["apiVersion"] = UINode{Description: "API Version and group of the resource"}
+func CreateExampleUITree() *uiTree {
+	var result uiTree
 
-	result = UITree{
+	props := make(map[string]uiNode)
+	props["kind"] = uiNode{Description: "Kind of the resource"}
+	props["apiVersion"] = uiNode{Description: "API Version and group of the resource"}
+
+	result = uiTree{
 		Resource: "Pod",
 		Group:    "apps",
 		Version:  "v1",
-		UINode: UINode{
+		uiNode: uiNode{
 			Description: "A pod is a kubernetes resource",
 			SchemaType:  "schema type",
 			SchemaURL:   "https://path-to-schema.kubernetes.io",
