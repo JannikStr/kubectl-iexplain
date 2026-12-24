@@ -55,5 +55,7 @@ func (state uiState) View() tea.View {
 		idx++
 	}
 	s += "\nPress <q> or <C-c> to exit"
-	return tea.NewView(s)
+	view := tea.NewView(s)
+	view.AltScreen = true
+	return view
 }
