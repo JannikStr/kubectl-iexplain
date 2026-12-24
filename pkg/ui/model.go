@@ -18,6 +18,14 @@ func (tree *uiTree) Size() int {
 	return 2
 }
 
+func (node *uiNode) PropKeys() []string {
+	result := make([]string, 0)
+	for k,_ := range node.Properties {
+		result = append(result, k)
+	}
+	return result
+}
+
 func CreateExampleUITree() *uiTree {
 	var result uiTree
 

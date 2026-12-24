@@ -2,6 +2,7 @@ package ui
 
 import (
 	"fmt"
+	"slices"
 
 	tea "charm.land/bubbletea/v2"
 )
@@ -43,18 +44,18 @@ func (state uiState) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 }
 
 func (state uiState) View() tea.View {
-	idx := 0
 	s := fmt.Sprintf("Resource: %s\nGroup: %s\nVersion: %s\n", state.tree.Resource, state.tree.Group, state.tree.Version)
-	for k, _ := range state.tree.Properties {
+	keys := state.tree.PropKeys()
+	slices.Sort(keys)
+	for idx, key := range keys {
 		if state.cursor == idx {
 			s += "> "
 		} else {
 			s += "  "
 		}
-		s += fmt.Sprintf("%s\n", k)
-		idx++
+		s += fmt.Sprintf("%s\n", key)
 	}
-	s += "\nPress <q> or <C-c> to exit"
+	s += "\nPress <q> or <Ctrl-c> to exit"
 	view := tea.NewView(s)
 	view.AltScreen = true
 	return view
