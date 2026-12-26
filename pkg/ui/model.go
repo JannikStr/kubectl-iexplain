@@ -1,5 +1,12 @@
 package ui
 
+import (
+	"slices"
+
+	"charm.land/lipgloss/v2"
+	lgTree "charm.land/lipgloss/v2/tree"
+)
+
 type uiTree struct {
 	Resource string
 	Group    string
@@ -18,12 +25,32 @@ func (tree *uiTree) Size() int {
 	return 2
 }
 
-func (node *uiNode) PropKeys() []string {
-	result := make([]string, 0)
-	for k,_ := range node.Properties {
+func (tree *uiTree) buildUITree() *lgTree.Tree {
+	return lgTree.
+		Root(tree.Resource).
+		Child(tree.buildNode()).
+		RootStyle(lipgloss.NewStyle().Foreground(lipgloss.Color("35")))
+
+}
+func (node *uiNode) PropKeys(sort bool) []string {
+	result := make([]string, 0, len(node.Properties))
+	for k := range node.Properties {
 		result = append(result, k)
 	}
+	if sort {
+		slices.Sort(result)
+	}
 	return result
+}
+
+func (node *uiNode) buildNode() *lgTree.Tree {
+	root := lgTree.New()
+
+	for _, key := range node.PropKeys(true) {
+		root = root.Child(key)
+	}
+
+	return root
 }
 
 func CreateExampleUITree() *uiTree {
